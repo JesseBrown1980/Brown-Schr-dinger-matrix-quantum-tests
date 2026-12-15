@@ -1,0 +1,28 @@
+name: Six-class freeze swap replay
+on:
+  pull_request:
+    paths:
+      - 'research/six-class/**'
+      - '.github/workflows/six-class-freeze-replay.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/six-class/**'
+      - '.github/workflows/six-class-freeze-replay.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact exchange dynamics and inverse replay
+        working-directory: research/six-class
+        run: |
+          set -euo pipefail
+          printf '%s\n' '28345d2cb02a50f199aa756142661212bf61af4fcc97201633e5b07c6a40185d  freeze_swap.py' | sha256sum -c -
+          python3 -B freeze_swap.py | tee freeze_swap_receipt.hbp
+          printf '%s\n' 'de2ae47afb2f93629a7c9770edd3f2da1fcf7bc527ae9ff14be2b900482d5e9c  freeze_swap_receipt.hbp' '0c304297e82aede401ab63ecc35391b8a58602ff1f8247281579d61ec8af0a43  freeze_swap_amplitudes.hbp' | sha256sum -c -
+          grep -Fx 'CHECKS|branches=96|changed_rays=96|source_changed_after_resume=96|remote_density=PASS|passive_relabel=PASS|echo=PASS|norm=PASS' freeze_swap_receipt.hbp
