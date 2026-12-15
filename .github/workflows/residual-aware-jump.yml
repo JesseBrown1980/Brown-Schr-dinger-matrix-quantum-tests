@@ -1,0 +1,28 @@
+name: Residual-aware triadic jump
+on:
+  pull_request:
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/residual-aware-jump.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/residual-aware-jump.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source and residual-aware frame ladder
+        working-directory: research/physical-six
+        run: |
+          set -euo pipefail
+          printf '%s\n' '88e561ee14b77851096452c8b861dcacd385444e6a26bdc1c3db9fa5472f06c7  six_class_embedding.py' 'e4acd35dfe27829ddc729e0daae4d4a4d9ff0bc9839b7b972086dff9672fcb72  residual_jump.py' | sha256sum -c -
+          python3 -B six_class_embedding.py > /tmp/embedding.hbp
+          python3 -B residual_jump.py | tee /tmp/residual-jump.hbp
+          printf '%s\n' 'cf35fdc85271209f13ae08db101748e29c2708a1b74fc4c976dcdf4f4f9c56c3  /tmp/embedding.hbp' '0199ef96b6217c50fc61ad5d34a51e379de1f041ec37029f0dab99f1ac354c51  /tmp/residual-jump.hbp' | sha256sum -c -

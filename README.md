@@ -68,3 +68,7 @@ Local receipt SHA256 c792064d990fc5c0b615f4a1e2c188454c3a38edc66d57f058ef3f42894
 ## 07 — Six-class timed replay and Matrix Essentials bridge
 
 [Derivation and exact bounds](research/physical-six/MATRIX-LAW-BRIDGE.md): accepted embedding PR4 (3/3). Local integer replay certifies 60 finite-time residual-channel probability enclosures and 36 projected triadic-jump defects. The full fixed-operator power-of-three identity is valid, but projection and cubing do not commute; the exact eight-direction leakage eigenvalues are 2375,2399 (sixfold),2424. No full evolution acceleration or exact finite closure asserted. Hosted and independent review pending.
+
+## 08 — Residual-aware triadic jump
+
+[Derivation and replay](research/physical-six/RESIDUAL-JUMP.md). PR5 merged after 5/5 hosted checks. Extend eight original directions by eight independent Hamiltonian residuals, derive the full third moment, and construct a metric-self-adjoint 16-vector compression. All 192 first-three moment entries and six direct-versus-cubing matrix comparisons pass locally. At 3,9,27 frames of duration 2^-22 the full-operator projected error bound is fourth order in total time; 24 comparisons certify that the naive eight-vector evolution error exceeds the residual-aware error bound by at least 11899-fold. Not full-state closure, measured speedup or continuum proof. Hosted and independent review pending.
