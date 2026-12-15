@@ -1,0 +1,26 @@
+name: In-flight digital mirror
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify original source and replay every mirror insertion
+        run: |
+          set -euo pipefail
+          cd research/three-box
+          sha256sum -c SHA256SUMS
+          printf '%s\n' '3fca4abf37666aeadd2dffb34cc8a1640ef2fc9a4a7ba7aa6c98bd0fac312235  digital_mirror.py' | sha256sum -c -
+          python3 -I -X utf8 -c 'import sys; sys.path.insert(0,"."); import digital_mirror' > digital_mirror_receipt.txt
+          grep -Fx 'SOURCE|basis=27|stages=13|inner_products=9477|inverse_basis=351|PASS' digital_mirror_receipt.txt
+          grep -Fx 'MIRROR|branches=168|changed_rays=77|remote_density=PASS|involution=PASS|norm=PASS|Gauss=PASS|echo=28/28' digital_mirror_receipt.txt
+          printf '%s\n' 'c792064d990fc5c0b615f4a1e2c188454c3a38edc66d57f058ef3f428943e640  digital_mirror_receipt.txt' 'd7ff227bd0aa4aa2963b161ce73cddffde62d1b4c9dc238cd51836852b3cfea1  digital_mirror_amplitudes.txt' | sha256sum -c -
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-digital-mirror
+          path: research/three-box/digital_mirror_*.txt
