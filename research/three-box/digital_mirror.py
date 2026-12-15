@@ -37,6 +37,7 @@ def remote(v,j):
     return [g.sm(g.mul(v[put(a,t)],g.conj(v[put(b,t)])) for t in range(3)) for a in pairs for b in pairs]
 
 def compare(v,w): return g.rat(g.norm(g.dot(v,w)),g.norm2(v)*g.norm2(w))
+
 def prob(v,j): return g.rat(sum(g.norm(a) for a,s in zip(v,B) if s[j]),g.norm2(v))
 
 for k in range(13):
