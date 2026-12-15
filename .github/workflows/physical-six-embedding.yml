@@ -1,0 +1,27 @@
+name: Physical six-class embedding
+on:
+  pull_request:
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/physical-six-embedding.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/physical-six-embedding.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact Haar geometry and full Hamiltonian leakage
+        working-directory: research/physical-six
+        run: |
+          set -euo pipefail
+          printf '%s\n' '88e561ee14b77851096452c8b861dcacd385444e6a26bdc1c3db9fa5472f06c7  six_class_embedding.py' | sha256sum -c -
+          python3 -B six_class_embedding.py | tee /tmp/embedding.hbp
+          printf '%s\n' 'cf35fdc85271209f13ae08db101748e29c2708a1b74fc4c976dcdf4f4f9c56c3  /tmp/embedding.hbp' | sha256sum -c -
