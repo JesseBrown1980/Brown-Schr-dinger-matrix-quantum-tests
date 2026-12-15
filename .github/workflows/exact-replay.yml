@@ -1,0 +1,25 @@
+name: Exact three-box replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact integer source and receipt playback
+        run: |
+          set -euo pipefail
+          cd research/three-box
+          sha256sum -c SHA256SUMS
+          python3 -I -X utf8 three_boxes_exact.py > /tmp/three_boxes_receipt.txt
+          cmp /tmp/three_boxes_receipt.txt three_boxes_receipt.txt
+          python3 -I -X utf8 three_box_gauge.py > /tmp/three_box_gauge_receipt.txt
+          cmp /tmp/three_box_gauge_receipt.txt three_box_gauge_receipt.txt
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-quantum-frames
+          path: research/three-box/*.txt
