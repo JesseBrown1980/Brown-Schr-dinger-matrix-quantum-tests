@@ -1,0 +1,27 @@
+name: Physical SU2 freeze replay
+on:
+  pull_request:
+    paths:
+      - 'research/physical-su2/**'
+      - '.github/workflows/physical-su2-replay.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-su2/**'
+      - '.github/workflows/physical-su2-replay.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify full fixed-graph SU2 physical replay
+        working-directory: research/physical-su2
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'dda9b0bf84e490098b8f9d75cb58b078007641261ed86cada14322b5d1cf5b36  su2_physical_replay.py' | sha256sum -c -
+          python3 -B su2_physical_replay.py | tee /tmp/su2-replay.hbp
+          printf '%s\n' '5fad5b9aa1313977b548a2a7aa162c3590e04532c6282596769b06770ee706dd  /tmp/su2-replay.hbp' | sha256sum -c -
