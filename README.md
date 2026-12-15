@@ -25,7 +25,7 @@ cmp /tmp/three_box_gauge_receipt.txt three_box_gauge_receipt.txt
 sha256sum -c SHA256SUMS
 ```
 
-Integer-only arithmetic; no floating point in the verification programs. Original artifacts are preserved, not silently rewritten. Both experiments were replayed locally, with all four regenerated receipt/amplitude files matching byte for byte. All six migrated source/result Git blob hashes match the original archive. Hosted acceptance remains pending until the Actions run reports success.
+Integer-only arithmetic; no floating point in the verification programs. Original artifacts are preserved, not silently rewritten. Both experiments were replayed locally, with all four regenerated receipt/amplitude files matching byte for byte. All six migrated source/result Git blob hashes match the original archive. Initial hosted acceptance PASS: https://github.com/JesseBrown1980/Brown-Schr-dinger-matrix-quantum-tests/actions/runs/49568054260.
 
 ## Next objectives
 
@@ -40,3 +40,11 @@ The original archive was first preserved on the finite repository branch researc
 ## Initial gauge replay results
 
 The complete reduced state of register A is unchanged at the B/C swap. The far register's nonzero-flux probability is identical for localized-A and all-zero flux controls at frames 0, 1 and 2, and differs at frame 3 (rounded values 0.11610774 versus 0.16857628). Magnetic gates themselves generate nonzero flux even without the initial A excitation, so this matched difference is the relevant diagnostic, not raw occupation. This is not a general causal-speed bound. All-zero electric flux is an initial basis state, not a certified Hamiltonian ground state. At replay frame 4, the swapped branch has A–C maximally entangled reference fidelity 0.36497925, above the 1/3 separability threshold for the reduced-register tensor product. This does not certify entanglement between arbitrary spatial gauge subregions.
+
+## 03 — Sliding digital mirror (December 15, 2026)
+
+[Executable](research/three-box/digital_mirror.py) · [exact replay workflow](.github/workflows/digital-mirror.yml). The original 13-stage Z3 split frame (10 electric-link phases and three magnetic-plaquette gates) is reproduced on every physical basis vector. At cut k=0..13, insert a local register flux reversal q -> -q mod 3 or a phase reflection diag(1,-1,-1) on A, B or C and complete the original suffix. The reflected state remains in the physical Gauss-law sector. This is a programmable quantum intervention in an existing frame, not an optical propagation simulation or a measurement of a hidden classical trajectory.
+
+Local exact replay: 9,477 gate inner-product checks, 351 inverse basis checks, 28 prefix echo checks, 168 mirror branches, 77 changed final quantum rays, 4,536 recorded final amplitudes. All mirrors preserve the complete reduced density of the complementary two registers at insertion and preserve norm; applying the same mirror twice gives the original state. No change in C's nonzero-flux probability at the end of the intercepted frame for these particular inputs. For localized A with a phase mirror on B, cuts 0..11 give fidelity 1; cuts 12..13 give 841/2025, with unchanged C occupation 8/45. Fidelity is squared overlap, not entanglement or transmission. Full prefix inversion is a separate echo control; the mirror alone is not a time reversal.
+
+Local receipt SHA256 c792064d990fc5c0b615f4a1e2c188454c3a38edc66d57f058ef3f428943e640; amplitude SHA256 d7ff227bd0aa4aa2963b161ce73cddffde62d1b4c9dc238cd51836852b3cfea1. Hosted replay pending. Future tests: multi-frame delayed interference, separated register controls and non-Abelian physical embedding. No new mass-gap or superluminal claim.
