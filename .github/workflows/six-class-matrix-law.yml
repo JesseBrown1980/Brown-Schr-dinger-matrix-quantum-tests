@@ -1,0 +1,29 @@
+name: Six-class timed replay and matrix law bridge
+on:
+  pull_request:
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/six-class-matrix-law.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/six-class-matrix-law.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify inherited embedding, timed replay and projected-jump obstruction
+        working-directory: research/physical-six
+        run: |
+          set -euo pipefail
+          printf '%s\n' '88e561ee14b77851096452c8b861dcacd385444e6a26bdc1c3db9fa5472f06c7  six_class_embedding.py' 'd2c743498f62646c1d1181d8b0d68e935aee9ed07f8bcad9b6429ca2f66bc2bf  six_class_timed_replay.py' 'efa55fad0dc0c0049d9d82efb93da74f4ac93a0ffaba1b1dc058db63b7a41af5  matrix_law_bridge.py' | sha256sum -c -
+          python3 -B six_class_embedding.py | tee /tmp/embedding.hbp
+          python3 -B six_class_timed_replay.py | tee /tmp/timed-replay.hbp
+          python3 -B matrix_law_bridge.py | tee /tmp/matrix-law-bridge.hbp
+          printf '%s\n' 'cf35fdc85271209f13ae08db101748e29c2708a1b74fc4c976dcdf4f4f9c56c3  /tmp/embedding.hbp' '84150bc2a48323032745e267e6c1ee75dc88773974f6007375c8f4664335382a  /tmp/timed-replay.hbp' '681d156a484e6da6b1ee9a1a17da69ea163f4e6681e4075d3cdfe4b373f9454a  /tmp/matrix-law-bridge.hbp' | sha256sum -c -
