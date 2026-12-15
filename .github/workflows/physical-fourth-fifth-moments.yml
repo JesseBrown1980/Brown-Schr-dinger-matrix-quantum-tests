@@ -1,0 +1,29 @@
+name: Physical fourth and fifth moments
+on:
+  pull_request:
+    paths:
+      - 'research/physical-six/**'
+      - 'research/physical-su2/su2_physical_replay.py'
+      - '.github/workflows/physical-fourth-fifth-moments.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-six/**'
+      - 'research/physical-su2/su2_physical_replay.py'
+      - '.github/workflows/physical-fourth-fifth-moments.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact six-loop Haar moments and 24-direction evolution
+        working-directory: research/physical-six
+        run: |
+          set -euo pipefail
+          printf '%s\n' '88e561ee14b77851096452c8b861dcacd385444e6a26bdc1c3db9fa5472f06c7  six_class_embedding.py' 'dda9b0bf84e490098b8f9d75cb58b078007641261ed86cada14322b5d1cf5b36  ../physical-su2/su2_physical_replay.py' '46e208b7093a6a636891be36db8d01712bd0bc60dac3bc675670beadd1b0320a  fourth_fifth_moments.py' | sha256sum -c -
+          PYTHONPATH=../physical-su2 python3 -B fourth_fifth_moments.py | tee /tmp/fourth-fifth-moments.hbp
+          printf '%s\n' '126e1b61afa7b8483c4481e4b95d4ef382945c0f5c31bfcc8043b69da5b89d0e  /tmp/fourth-fifth-moments.hbp' | sha256sum -c -
