@@ -64,3 +64,7 @@ Local receipt SHA256 c792064d990fc5c0b615f4a1e2c188454c3a38edc66d57f058ef3f42894
 ## 07 — Six-class timed physical replay (December 15, 2026)
 
 [Proof and replay](research/physical-six/TIMED-REPLAY.md). PR4 merged after 3/3 hosted checks. For the same open four-spatial-dimensional SU(2) graph, 60 rigorous short-time residual-projection probability bounds across four equal-size swaps, three time scales and five cuts. Midpoint swap suppresses the selected normalized leakage-difference channel by >99.9% relative to endpoint intervention, using full-operator Taylor error <=480800 tau^2. No finite-dimensional closure assumed. Local integer PASS; hosted and independent review pending. Not a complete state replay, a spatial locality result or continuum proof.
+
+## 07 — Six-class timed replay and Matrix Essentials bridge
+
+[Derivation and exact bounds](research/physical-six/MATRIX-LAW-BRIDGE.md): accepted embedding PR4 (3/3). Local integer replay certifies 60 finite-time residual-channel probability enclosures and 36 projected triadic-jump defects. The full fixed-operator power-of-three identity is valid, but projection and cubing do not commute; the exact eight-direction leakage eigenvalues are 2375,2399 (sixfold),2424. No full evolution acceleration or exact finite closure asserted. Hosted and independent review pending.
