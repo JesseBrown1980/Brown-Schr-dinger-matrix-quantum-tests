@@ -1,0 +1,28 @@
+name: SU2 character hierarchy and sixth moment
+on:
+  pull_request:
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/su2-character-hierarchy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/physical-six/**'
+      - '.github/workflows/su2-character-hierarchy.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify physical hierarchy, complete six-surface census and vacuum return bounds
+        working-directory: research/physical-six
+        run: |
+          set -euo pipefail
+          printf '%s\n' '88e561ee14b77851096452c8b861dcacd385444e6a26bdc1c3db9fa5472f06c7  six_class_embedding.py' 'e14aee825a2c902a252d34aea5c9c46df6fcb28adac3141e52a6209acd530b91  character_hierarchy.py' | sha256sum -c -
+          python3 -B six_class_embedding.py > /tmp/embedding.hbp
+          python3 -B character_hierarchy.py | tee /tmp/character-hierarchy.hbp
+          printf '%s\n' 'cf35fdc85271209f13ae08db101748e29c2708a1b74fc4c976dcdf4f4f9c56c3  /tmp/embedding.hbp' '89f441261f546f0a740d9e59d3c60485c21932a5eba4e2e27c8e5ec59de44817  /tmp/character-hierarchy.hbp' | sha256sum -c -
